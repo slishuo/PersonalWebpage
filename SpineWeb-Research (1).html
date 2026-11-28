@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Shuo Li’s research in spine imaging and the history of the SpineWeb data community."><title>SpineWeb | Shuo Li · Spine Imaging Research</title><style>
+:root{--ink:#112f3b;--muted:#4c636c;--navy:#081f2a;--teal:#087a76;--mint:#a1e3d5;--paper:#f6f9f8;--line:#d8e4e1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:system-ui,sans-serif;line-height:1.6}a{color:var(--teal);text-underline-offset:.23em}a:focus-visible,summary:focus-visible{outline:3px solid #c58132;outline-offset:5px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.05}.wrap{width:min(1160px,calc(100% - 56px));margin:auto}.dark{background:var(--navy);color:#f4f9f8}.header{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:75px;border-bottom:1px solid #ffffff25}.brand{color:inherit;font-size:1.35rem;font-weight:650;text-decoration:none;letter-spacing:-.04em}.brand span{color:var(--mint)}nav{display:flex;gap:clamp(12px,3vw,34px);flex-wrap:wrap}nav a{color:#d1e2e4;font-size:.9rem;text-decoration:none}nav a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:525px;gap:34px}.hero-copy{padding:64px 0}.eyebrow{color:var(--teal);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.dark .eyebrow{color:var(--mint)}h1{font-size:clamp(3.6rem,8.2vw,7.5rem);margin:16px 0 22px}.hero p:not(.eyebrow){font-size:1.13rem;color:#c9dce0;max-width:39ch}.button{display:inline-block;padding:11px 19px;border-radius:5px;background:var(--mint);color:var(--navy);font-weight:700;text-decoration:none;margin-top:28px}.button:hover{background:#d2fbf0}.hero figure{position:relative;align-self:stretch;min-height:395px;overflow:hidden;isolation:isolate;background:#0b2936}.hero figure img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 49%}.hero figcaption{position:absolute;bottom:14px;right:15px;background:#081f2aeb;padding:4px 9px;font-size:.8rem;color:#d9e8e9}.section{padding:70px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.35rem,5vw,4rem);margin:9px 0 25px}.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-top:4px solid var(--teal);padding:22px 23px 24px;border-radius:4px}.card h3{font-family:Georgia,serif;line-height:1.15;font-size:1.65rem;font-weight:400;margin:11px 0 12px}.card p:not(.eyebrow){color:var(--muted);margin-bottom:18px}.card a{margin-top:auto;font-weight:650}.details{margin-top:32px}.details details{border-bottom:1px solid var(--line);scroll-margin-top:16px;background:#fff}.details details:first-child{border-top:1px solid var(--line)}summary{font-weight:670;cursor:pointer;padding:15px 20px}.detail{padding:4px 20px 22px;max-width:85ch}.detail h3{margin-top:13px}.detail ul,.resources ul{margin:.5rem 0 0;padding-left:1.25rem}li+li{margin-top:.45rem}.muted{color:var(--muted)}.years{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.years article{border-top:2px solid var(--teal);padding-top:12px}.years h3{font-size:1.3rem}.years p{margin-top:5px;color:var(--muted)}.resources{display:grid;grid-template-columns:1fr 1fr;gap:36px}.resources h3{font-size:1.18rem}footer{padding:25px 0 30px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--mint)}@media(max-width:760px){.wrap{width:calc(100% - 34px)}.hero{grid-template-columns:1fr;gap:0}.hero-copy{padding:50px 0 35px}.hero figure{min-height:360px}.projects,.resources{grid-template-columns:1fr}.years{grid-template-columns:1fr 1fr}.section{padding:53px 0}}@media(max-width:395px){.header{align-items:flex-start;flex-direction:column;padding:13px 0;gap:7px}.years{grid-template-columns:1fr}}
+
+.hero{min-height:455px;grid-template-columns:1.25fr .75fr}.hero h1{font-size:clamp(3.2rem,6.6vw,6.2rem)}.name{font-size:1.1rem!important;color:var(--mint)!important;font-weight:700}.graphic{border-left:1px solid #ffffff40;margin-left:15px;padding-left:27px;display:grid;gap:22px}.graphic div{display:grid;grid-template-columns:4.4rem 1fr;gap:15px;align-items:baseline}.graphic strong{font:2rem Georgia,serif;color:var(--mint)}.graphic span{color:#e0edee}.idea h3{margin-top:0}.idea a{margin-top:0}.section-intro{max-width:72ch;margin:-8px 0 26px;color:var(--muted)}.history{background:#eaf3ef}.years{grid-template-columns:repeat(3,1fr)}.papers{max-width:90ch;display:grid;gap:0}.paper{padding:14px 0;border-top:1px solid var(--line)}.paper a{font-weight:650}.paper:last-child{border-bottom:1px solid var(--line)}.paper details{margin-top:5px}.paper summary{padding:0;font-size:.9rem;width:max-content}.paper pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f1;padding:12px;font-size:.85rem}.project{display:grid;grid-template-columns:1fr 1.7fr;gap:38px;padding:32px 0;border-top:1px solid var(--line)}.project h3{font:1.8rem/1.15 Georgia,serif;margin-bottom:9px}.project p{margin-bottom:6px}.archive-link{display:inline-block;margin-top:23px}.source-link{display:inline-block;margin-top:9px}.books{margin-top:28px}.books h3{margin:0 0 8px}.books li+li{margin-top:8px}@media(max-width:760px){.hero,.project,.years{grid-template-columns:1fr}.graphic{margin:0 0 32px;gap:10px}.project{gap:13px}}
+
+.events { display:grid; grid-template-columns:repeat(3,1fr); gap:22px }
+.event { padding-top:15px; border-top:2px solid var(--teal); display:flex; flex-direction:column }
+.event h3 { font:1.6rem/1.2 Georgia,serif; margin:8px 0 10px }
+.event p:not(.eyebrow) { margin-bottom:12px; color:var(--muted) }
+.event-links { display:flex; flex-wrap:wrap; column-gap:16px; row-gap:5px; margin-top:auto }
+.event-links a { font-weight:650 }
+.event details { margin-top:8px }
+.event summary { cursor:pointer; padding:0; width:max-content; font-size:.9rem }
+.event pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#edf3f1; padding:12px; font-size:.85rem }
+@media(max-width:760px) { .events { grid-template-columns:1fr; gap:28px } }
+
+.hero h1 { margin:15px 0 8px }
+.hero .hero-field { margin:0 0 15px; color:#f4f9f8; font-size:clamp(1.25rem,2.8vw,1.85rem); line-height:1.25 }
+.hero-study { padding:24px 0 24px 26px; border-left:1px solid #ffffff40 }
+.hero-study h2 { font-size:clamp(1.9rem,4vw,3rem); margin:10px 0 14px }
+.hero-study a { display:inline-block; margin-top:15px; color:var(--mint); font-weight:650 }
+@media(max-width:760px) { .hero-study { margin-bottom:32px; padding-top:4px; padding-bottom:4px } }
+
+#publication-archive > summary { padding:14px 0; border-block:1px solid var(--line); color:var(--teal) }
+.archive-topic { margin-top:26px }
+.archive-topic h3 { margin-bottom:9px }
+</style></head>
+<body id="top">
+<div class="dark">
+<header class="wrap header"><a class="brand" href="#top">Spine<span>Web</span></a><nav aria-label="Main navigation"><a href="#current-research">Recent research</a><a href="#workshops">Workshops &amp; Challenges</a><a href="#ideas">Research ideas</a><a href="#community">SpineWeb history</a><a href="#all-publications">All Publications</a></nav></header>
+<section class="wrap hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow">Spine imaging research since 2008</p>
+<h1 id="hero-title">Shuo Li</h1>
+<p class="hero-field">Pioneering AI for Spine Imaging</p>
+<p>Shuo Li and his collaborators develop AI for spine imaging. Their recent work uses anatomical language to guide lumbar MRI segmentation, learns from scans with limited labels, and uses spinal anatomy to locate vertebrae on X-rays.</p>
+<a class="button" href="#current-research">Explore recent research</a>
+</div>
+<aside class="hero-study" aria-label="Featured research">
+<p class="eyebrow">Featured research · IJCV 2026</p>
+<h2>Guiding lumbar MRI segmentation with anatomical language</h2>
+<p>Text prompts describing anatomical structures and spatial relationships help the model distinguish structures that look similar on MRI.</p>
+<a href="https://doi.org/10.1007/s11263-026-02852-w">Read the IJCV paper</a>
+</aside>
+</section></div>
+<main>
+<section class="section wrap" id="current-research" aria-labelledby="current-title">
+<h2 id="current-title">Recent spine research</h2>
+<div class="events">
+<article class="event"><p class="eyebrow">IJCV · 2026</p><h3>Anatomy-aware lumbar MRI segmentation</h3><p>Combines image features with anatomical text prompts for fine-grained segmentation of the lumbar spine.</p><div class="event-links"><a href="https://doi.org/10.1007/s11263-026-02852-w">Journal article</a></div></article>
+<article class="event"><p class="eyebrow">MICCAI · 2026</p><h3>CPS4: Spine segmentation with limited labels</h3><p>Uses prompts for individual spinal structures to improve the training labels generated for unlabeled MRI scans.</p><div class="event-links"><a href="https://papers.miccai.org/miccai-2026/0214-Paper0946.html">Conference paper</a></div></article>
+<article class="event"><p class="eyebrow">IEEE JBHI · 2025</p><h3>VLD-Net: Vertebra localization on X-rays</h3><p>Uses the sequence of vertebrae to guide where the model looks for each level and its landmarks on a radiograph.</p><div class="event-links"><a href="https://doi.org/10.1109/JBHI.2025.3553935">Journal article</a></div></article>
+</div></section>
+
+<section class="section wrap" id="workshops" aria-labelledby="workshops-title">
+<h2 id="workshops-title">Workshops &amp; Challenges</h2>
+<div class="events">
+<article class="event">
+<p class="eyebrow">MICCAI 2013 · Nagoya</p>
+<h3>First MICCAI Spine Imaging Workshop</h3>
+<p>Shuo Li co-edited the inaugural Computational Methods and Clinical Applications for Spine Imaging (CSI) workshop proceedings with Jianhua Yao and Tobias Klinder.</p>
+<div class="event-links"><a href="https://link.springer.com/book/10.1007/978-3-319-07269-2">Springer proceedings</a></div>
+</article>
+<article class="event">
+<p class="eyebrow">MICCAI 2019 · Shenzhen</p>
+<h3>Sixth MICCAI CSI Workshop &amp; Challenge</h3>
+<p>Shuo Li co-organized the workshop, which brought together work on computational methods and clinical applications for spine imaging.</p>
+<div class="event-links"><a href="https://www.miccai2019.org/programme/workshops-challenges-tutorials/">MICCAI program</a></div>
+</article>
+<article class="event">
+<p class="eyebrow">MICCAI 2019 · Scoliosis benchmark</p>
+<h3>Accurate Automated Spinal Curvature Estimation</h3>
+<p>Shuo Li and Liansheng Wang co-organized AASCE, a challenge comparing automated methods for measuring spinal curvature on frontal X-rays.</p>
+<div class="event-links"><a href="https://aasce19.grand-challenge.org/Contact/">Challenge organizers</a><a href="https://doi.org/10.1016/j.media.2021.102115">Benchmark paper</a></div>
+<details><summary>BibTeX</summary><pre>@article{wang2021aasce,
+  title = {Evaluation and comparison of accurate automated spinal curvature estimation algorithms with spinal anterior-posterior X-ray images: The AASCE2019 challenge},
+  author = {Wang, Liansheng and Xie, Cong and Lin, Yi and Zhou, Hong-Yu and Chen, Kailin and Cheng, Dalong and Dubost, Florian and Collery, Benjamin and Khanal, Bidur and Khanal, Bishesh and Tao, Rong and Xu, Shangliang and Upadhyay Bharadwaj, Upasana and Zhong, Zhusi and Li, Jie and Wang, Shuxin and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {72},
+  pages = {102115},
+  doi = {10.1016/j.media.2021.102115}
+}</pre></details>
+</article>
+</div></section>
+<section class="section wrap" id="ideas"><h2>Three ideas behind Shuo Li’s spine research</h2>
+<div class="projects">
+<article class="card idea"><h3>Use anatomy to guide recognition</h3><p>Spinal levels and neighboring structures help resolve ambiguity when anatomy looks similar or a scan captures only part of the spine.</p><a href="#anatomy">Anatomy research and papers</a></article>
+<article class="card idea"><h3>Measure what clinicians assess</h3><p>A Cobb angle or a grade of foraminal narrowing connects the image analysis to a question clinicians already ask.</p><a href="#deformity">Deformity research and papers</a></article>
+<article class="card idea"><h3>Give researchers a common basis for comparison</h3><p>Shared datasets and clearly defined tasks let groups compare methods on the same clinical problems.</p><a href="#community">The SpineWeb data community</a></article>
+</div></section>
+<section class="section history" id="community"><div class="wrap">
+<p class="eyebrow">The data community</p><h2>SpineWeb’s history</h2>
+<p class="section-intro">SpineWeb was created in 2013 as a place for spine imaging researchers to find and share datasets. Researchers could use the same data and task definitions to evaluate methods for problems such as vertebral and disc segmentation.</p>
+<div class="years">
+<article><h3>2008 · Research begins</h3><p>Li and colleagues present learning-based spinal MRI segmentation at SPIE Medical Imaging.</p><a class="source-link" href="https://www.researchgate.net/publication/253895644_A_learning-based_automatic_spinal_MRI_segmentation">Read about the 2008 paper</a></article>
+<article><h3>2013 · SpineWeb launches</h3><p>The platform brings spine imaging data and research tasks into one community resource.</p><a class="source-link" href="https://spenhouet.com/open-imaging-index/datasets/spineweb-dataset-1/">View the historical Dataset 1 listing</a></article>
+<article><h3>After 2023 · Sharing ends</h3><p>SpineWeb stopped sharing datasets after 2023. This site documents the original community and its contributions.</p></article>
+</div>
+<a class="archive-link" href="#benchmarks">Explore the benchmark publications</a>
+</div></section>
+<section class="section wrap" id="publications"><h2>Research and selected publications</h2>
+<section class="project" id="deformity"><div><h3>Scoliosis &amp; spinal deformity</h3><p>Estimate Cobb angles from radiographs and quantify the curves used to assess adolescent idiopathic scoliosis.</p><a class="source-link" href="https://www.researchgate.net/figure/a-Cobb-angles-and-hand-crafted-landmarks-of-the-spine-b-continuous-boundary-of-the_fig1_352029375">View the annotated X-ray in the original paper</a></div><div class="papers"><article class="paper"><a href="https://doi.org/10.1016/j.media.2018.05.005">Automated comprehensive adolescent idiopathic scoliosis assessment using MVC-Net</a><p class="muted">Medical Image Analysis · 2018</p><details><summary>BibTeX</summary><pre>@article{wu2018mvc,
+  title = {Automated comprehensive adolescent idiopathic scoliosis assessment using {MVC-Net}},
+  author = {Wu, Hongbo and Bailey, Chris and Rasoulinejad, Parham and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2018},
+  volume = {48},
+  pages = {1--11},
+  doi = {10.1016/j.media.2018.05.005}
+}</pre></details></article><article class="paper"><a href="https://doi.org/10.1016/j.media.2019.101542">Accurate automated Cobb angles estimation using multi-view extrapolation net</a><p class="muted">Medical Image Analysis · 2019</p><details><summary>BibTeX</summary><pre>@article{wang2019cobb,
+  title = {Accurate automated Cobb angles estimation using multi-view extrapolation net},
+  author = {Wang, Liansheng and Xu, Qiuhao and Leung, Stephanie and Chung, Jonathan and Chen, Bo and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2019},
+  volume = {58},
+  pages = {101542},
+  doi = {10.1016/j.media.2019.101542}
+}</pre></details></article></div></section>
+<section class="project" id="lumbar"><div><h3>Lumbar degeneration &amp; stenosis</h3><p>Use MRI to characterize foraminal narrowing and grade vertebral slippage.</p></div><div class="papers"><article class="paper"><a href="https://doi.org/10.1007/s12021-018-9365-1">Automated pathogenesis-based diagnosis of lumbar neural foraminal stenosis via deep multiscale multitask learning</a><p class="muted">Neuroinformatics · 2018</p><details><summary>BibTeX</summary><pre>@article{han2018stenosis,
+  title = {Automated pathogenesis-based diagnosis of lumbar neural foraminal stenosis via deep multiscale multitask learning},
+  author = {Han, Zhongyi and Wei, Benzheng and Leung, Stephanie and Ben Nachum, Ilanit and Laidley, David and Li, Shuo},
+  journal = {Neuroinformatics},
+  year = {2018},
+  volume = {16},
+  pages = {325--337},
+  doi = {10.1007/s12021-018-9365-1}
+}</pre></details></article><article class="paper"><a href="https://doi.org/10.1016/j.media.2019.101533">Automatic spondylolisthesis grading from MRIs across modalities using faster adversarial recognition network</a><p class="muted">Medical Image Analysis · 2019</p><details><summary>BibTeX</summary><pre>@article{zhao2019spondylolisthesis,
+  title = {Automatic spondylolisthesis grading from MRIs across modalities using faster adversarial recognition network},
+  author = {Zhao, Shen and Wu, Xi and Chen, Bo and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2019},
+  volume = {58},
+  pages = {101533},
+  doi = {10.1016/j.media.2019.101533}
+}</pre></details></article></div></section>
+<section class="project" id="anatomy"><div><h3>Anatomy-aware spine AI</h3><p>Recognize vertebral levels and segment structures from MRI and X-rays, including scans with variable fields of view.</p><a class="source-link" href="https://arxiv.org/html/2504.03476v1#S1.F1">See lumbar MRI examples in the paper’s preprint</a></div><div class="papers"><article class="paper"><a href="https://doi.org/10.1016/j.media.2018.08.005">Spine-GAN: Semantic segmentation of multiple spinal structures</a><p class="muted">Medical Image Analysis · 2018</p><details><summary>BibTeX</summary><pre>@article{han2018spinegan,
+  title = {{Spine-GAN}: Semantic segmentation of multiple spinal structures},
+  author = {Han, Zhongyi and Wei, Benzheng and Mercado, Ashley and Leung, Stephanie and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2018},
+  volume = {50},
+  pages = {23--35},
+  doi = {10.1016/j.media.2018.08.005}
+}</pre></details></article><article class="paper"><a href="https://doi.org/10.1016/j.media.2020.101826">Automatic vertebrae recognition from arbitrary spine MRI images by a category-consistent self-calibration detection framework</a><p class="muted">Medical Image Analysis · 2021</p><details><summary>BibTeX</summary><pre>@article{zhao2021recognition,
+  title = {Automatic vertebrae recognition from arbitrary spine MRI images by a category-consistent self-calibration detection framework},
+  author = {Zhao, Shen and Wu, Xi and Chen, Bo and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {67},
+  pages = {101826},
+  doi = {10.1016/j.media.2020.101826}
+}</pre></details></article><article class="paper"><a href="https://doi.org/10.1109/JBHI.2025.3553935">VLD-Net: Localization and detection of the vertebrae from X-ray images by reinforcement learning with adaptive exploration mechanism and spine anatomy information</a><p class="muted">IEEE Journal of Biomedical and Health Informatics · 2025</p><details><summary>BibTeX</summary><pre>@article{xiang2025vld,
+  title = {{VLD-Net}: Localization and detection of the vertebrae from X-ray images by reinforcement learning with adaptive exploration mechanism and spine anatomy information},
+  author = {Xiang, Shun and Zhang, Lei and Wang, Yuanquan and Zhou, Shoujun and Zhao, Xing and Zhang, Tao and Li, Shuo},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year = {2025},
+  volume = {29},
+  pages = {4969--4980},
+  doi = {10.1109/JBHI.2025.3553935}
+}</pre></details></article><article class="paper"><a href="https://doi.org/10.1007/s11263-026-02852-w">Anatomy-aware text-visual fusion with dual-perspective prompts for fine-grained lumbar spine segmentation</a><p class="muted">International Journal of Computer Vision · 2026</p><details><summary>BibTeX</summary><pre>@article{lian2026anatomy,
+  title = {Anatomy-aware text-visual fusion with dual-perspective prompts for fine-grained lumbar spine segmentation},
+  author = {Lian, Sheng and Cai, Jianlong and Pan, Dengfeng and Chen, Guang-yong and Xu, Hao and Zhang, Fan and Fan, Guodong and Pei, Jialun and Li, Shuo},
+  journal = {International Journal of Computer Vision},
+  year = {2026},
+  volume = {134},
+  pages = {241},
+  doi = {10.1007/s11263-026-02852-w}
+}</pre></details></article><article class="paper"><a href="https://papers.miccai.org/miccai-2026/0214-Paper0946.html">CPS4: Class Prompt Driven Semi-supervised Spine Segmentation with Class-Specific Consistency Constraint</a><p class="muted">MICCAI · 2026</p><details><summary>BibTeX</summary><pre>@inproceedings{pan2026cps4,
+  author = {Pan, Qingtao and Sun, Hongzan and Ji, Bing and Li, Shuo},
+  title = {{CPS4}: Class Prompt Driven Semi-supervised Spine Segmentation with Class-Specific Consistency Constraint},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention},
+  year = {2026},
+  url = {https://papers.miccai.org/miccai-2026/0214-Paper0946.html}
+}</pre></details></article></div></section>
+<section class="project" id="reporting"><div><h3>Spine radiology reporting</h3><p>Combine neural learning and symbolic reasoning to express imaging findings in a report.</p></div><div class="papers"><article class="paper"><a href="https://doi.org/10.1016/j.media.2020.101872">Unifying neural learning and symbolic reasoning for spinal medical report generation</a><p class="muted">Medical Image Analysis · 2021</p><details><summary>BibTeX</summary><pre>@article{han2021report,
+  title = {Unifying neural learning and symbolic reasoning for spinal medical report generation},
+  author = {Han, Zhongyi and Wei, Benzheng and Xi, Xiaoming and Chen, Bo and Yin, Yilong and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {67},
+  pages = {101872},
+  doi = {10.1016/j.media.2020.101872}
+}</pre></details></article></div></section>
+</section>
+<section class="section wrap" id="benchmarks"><h2>Benchmarks &amp; books</h2>
+<p class="section-intro">Multicenter evaluation and challenge studies complemented the work on individual algorithms.</p>
+<div class="papers"><article class="paper"><a href="https://doi.org/10.1016/j.compmedimag.2015.12.006">A multi-center milestone study of clinical vertebral CT segmentation</a><p class="muted">Computerized Medical Imaging and Graphics · 2016</p><details><summary>BibTeX</summary><pre>@article{yao2016ct,
+  title = {A multi-center milestone study of clinical vertebral CT segmentation},
+  author = {Yao, Jianhua and Burns, Joseph E. and Forsberg, Daniel and Seitel, Alexander and Rasoulian, Abtin and Abolmaesumi, Purang and Hammernik, Kerstin and Urschler, Martin and Ibragimov, Bulat and Korez, Robert and Vrtovec, Tomaž and Castro-Mateos, Isaac and Pozo, Jose M. and Frangi, Alejandro F. and Summers, Ronald M. and Li, Shuo},
+  journal = {Computerized Medical Imaging and Graphics},
+  year = {2016},
+  volume = {49},
+  pages = {16--28},
+  doi = {10.1016/j.compmedimag.2015.12.006}
+}</pre></details></article><article class="paper"><a href="https://doi.org/10.1016/j.media.2021.102115">Evaluation and comparison of accurate automated spinal curvature estimation algorithms with spinal anterior-posterior X-ray images: The AASCE2019 challenge</a><p class="muted">Medical Image Analysis · 2021</p><details><summary>BibTeX</summary><pre>@article{wang2021aasce,
+  title = {Evaluation and comparison of accurate automated spinal curvature estimation algorithms with spinal anterior-posterior X-ray images: The AASCE2019 challenge},
+  author = {Wang, Liansheng and Xie, Cong and Lin, Yi and Zhou, Hong-Yu and Chen, Kailin and Cheng, Dalong and Dubost, Florian and Collery, Benjamin and Khanal, Bidur and Khanal, Bishesh and Tao, Rong and Xu, Shangliang and Upadhyay Bharadwaj, Upasana and Zhong, Zhusi and Li, Jie and Wang, Shuxin and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {72},
+  pages = {102115},
+  doi = {10.1016/j.media.2021.102115}
+}</pre></details></article></div>
+<p><a class="source-link" href="https://doi.org/10.1016/j.media.2016.08.005">3D intervertebral disc localization and segmentation grand challenge</a> <span class="muted">· Medical Image Analysis 2017</span></p>
+<div class="books"><h3>Springer volumes</h3><ul>
+<li><a href="https://doi.org/10.1007/978-3-319-12508-4"><em>Spinal Imaging and Image Analysis</em></a></li>
+<li><a href="https://doi.org/10.1007/978-3-319-07269-2"><em>Computational Methods and Clinical Applications for Spine Imaging</em></a></li>
+<li><a href="https://doi.org/10.1007/978-3-319-14148-0"><em>Recent Advances in Computational Methods and Clinical Applications for Spine Imaging</em></a></li></ul></div>
+</section>
+<section class="section wrap" id="all-publications"><h2>Full Spine Publication List</h2><details id="publication-archive"><summary>View all spine publications (33 entries)</summary><section class="archive-topic"><h3>Early methods, 2008–2015</h3><div class="papers"><article class="paper"><a href="https://www.researchgate.net/publication/268984239_Regression_Segmentation_for_M3_Spinal_Images">Regression Segmentation for M3 Spine Segmentation</a><p class="muted">IEEE TMI 2015</p><details><summary>BibTeX</summary><pre>@article{wang2015regression,
+  author = {Zhijie Wang and Xiantong Zhen and Keng Yeow Tay and Said Osman and Walt Romano and Shuo Li},
+  title = {{Regression Segmentation for M3 Spine Segmentation}},
+  journal = {IEEE Transaction on Medical Imaging},
+  year = {2015},
+  volume = {34},
+  number = {8},
+  pages = {1640--8}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/232737507_Intervertebral_disc_segmentation_in_MR_images_using_anisotropic_oriented_flux">Intervertebral Disc Segmentation in MR Images using Anisotropic Oriented Flux</a><p class="muted">MedIA 2013</p><details><summary>BibTeX</summary><pre>@article{law2013intervertebral,
+  author = {Max Law and KengYeow Tay and Andrew Leung and Gregory Garvin and Shuo Li},
+  title = {{Intervertebral Disc Segmentation in MR Images using Anisotropic Oriented Flux}},
+  journal = {Medical Image Analysis},
+  year = {2013},
+  volume = {17},
+  number = {1},
+  pages = {43--61}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/235392766_Spine_Image_Fusion_Via_Graph_Cuts">Spine Image Fusion via Graph Cuts</a><p class="muted">IEEE TBME 2013</p><details><summary>BibTeX</summary><pre>@article{miles2013spine,
+  author = {Brandon Miles and Ismail Ben Ayed and Max Law and Gregory Garvin and Aaron Fenster and Shuo Li},
+  title = {{Spine Image Fusion via Graph Cuts}},
+  journal = {IEEE Trans. Biomedical Engineering},
+  year = {2013},
+  volume = {60},
+  number = {7},
+  pages = {1841--1850}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/51494992_Graph_Cuts_with_Invariant_Object-Interaction_Priors_Application_to_Intervertebral_Disc_Segmentation">Graph Cuts With Invariant Object-Interaction Priors: Application to Intervertebral Disc Segmentation</a><p class="muted">IPMI 2011</p><details><summary>BibTeX</summary><pre>@inproceedings{ayed2011grapha,
+  author = {Ismail Ben Ayed and Kumaradevan Punithakumar and Gregory Garvin and Walter Romano and Shuo Li},
+  title = {{Graph Cuts With Invariant Object-Interaction Priors: Application to Intervertebral Disc Segmentation}},
+  booktitle = {Information processing in medical imaging (IPMI)},
+  address = {Kloster Irsee, Germany},
+  year = {2011},
+  pages = {221--232}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/253895644_A_learning-based_automatic_spinal_MRI_segmentation">A Learning-Based Automatic Spinal Mri Segmentation</a><p class="muted">SPIE 2008</p><details><summary>BibTeX</summary><pre>@inproceedings{liu2008learning,
+  author = {Xiaoqing Liu and Jagath Samarabandu and Greg Garvin and Rethy Chhem and Shuo Li},
+  title = {{A Learning-Based Automatic Spinal Mri Segmentation}},
+  booktitle = {SPIE Conference on Medical Imaging, Medical Imaging 2008: Image Processing, San Diego, California, USA},
+  year = {2008}
+}</pre></details></article></div></section>
+<section class="archive-topic"><h3>Scoliosis and spinal deformity</h3><div class="papers"><article class="paper"><a href="https://www.researchgate.net/publication/379427416_Adaptive_loss_engine_for_x-ray_segmentation_ALEXS_for_scoliosis_intervention_assess_digital_segmentation_and_angle_approximation">Adaptive Loss Engine for X-Ray Segmentation (ALEXS) for scoliosis intervention: assess digital segmentation and angle approximation</a><p class="muted">SPIE 2024</p><details><summary>BibTeX</summary><pre>@inproceedings{shao2024adaptive,
+  author = {Yunbo Shao and Shuo Li},
+  title = {{Adaptive Loss Engine for X-Ray Segmentation (ALEXS) for scoliosis intervention: assess digital segmentation and angle approximation}},
+  booktitle = {SPIE Conference on Medical Imaging, San Diego, California, United States},
+  year = {2024}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.media.2019.101542">Accurate automated Cobb angles estimation using multi-view extrapolation net</a><p class="muted">MedIA 2019</p><details><summary>BibTeX</summary><pre>@article{wang2019cobb,
+  title = {Accurate automated Cobb angles estimation using multi-view extrapolation net},
+  author = {Wang, Liansheng and Xu, Qiuhao and Leung, Stephanie and Chung, Jonathan and Chen, Bo and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2019},
+  volume = {58},
+  pages = {101542},
+  doi = {10.1016/j.media.2019.101542}
+}</pre></details></article>
+<article class="paper"><a href="https://drive.google.com/file/u/0/d/1ocqB6Wp0YtlcUkVzgOppGqWd2SaGC1oL/view">Direct Automated Quantitative Measurement of Spine by Cascade Amplifier Regression Network with Manifold Regularization</a><p class="muted">MedIA 2019</p><details><summary>BibTeX</summary><pre>@article{pang2019direct,
+  author = {Shumao Pang and Zhihai Su and Stephanie Leung and Ilanit Ben Nachum and Bo Chen and Qianjing Feng and Shuo Li},
+  title = {{Direct Automated Quantitative Measurement of Spine by Cascade Amplifier Regression Network with Manifold Regularization}},
+  journal = {Medical Image Analysis},
+  year = {2019},
+  volume = {55},
+  pages = {103--115}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.media.2018.05.005">Automated comprehensive adolescent idiopathic scoliosis assessment using MVC-Net</a><p class="muted">MedIA 2018</p><details><summary>BibTeX</summary><pre>@article{wu2018mvc,
+  title = {Automated comprehensive adolescent idiopathic scoliosis assessment using {MVC-Net}},
+  author = {Wu, Hongbo and Bailey, Chris and Rasoulinejad, Parham and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2018},
+  volume = {48},
+  pages = {1--11},
+  doi = {10.1016/j.media.2018.05.005}
+}</pre></details></article>
+<article class="paper"><a href="https://arxiv.org/pdf/2012.12626">Direct Estimation of Spinal Cobb Angles by Structured Multi-Output Regression</a><p class="muted">IPMI 2017</p><details><summary>BibTeX</summary><pre>@inproceedings{sun2017direct,
+  author = {Haoliang Sun and Xiantong Zhen and Chris Bailey and Parham Rasoulinejad and Yilong Yin and Shuo Li},
+  title = {{Direct Estimation of Spinal Cobb Angles by Structured Multi-Output Regression}},
+  booktitle = {The 25th international conference on Information Processing in Medical Imaging (IPMI)},
+  address = {Boone, USA},
+  year = {2017}
+}</pre></details></article></div></section>
+<section class="archive-topic"><h3>Lumbar degeneration and stenosis</h3><div class="papers"><article class="paper"><a href="https://doi.org/10.1016/j.media.2019.101533">Automatic spondylolisthesis grading from MRIs across modalities using faster adversarial recognition network</a><p class="muted">MedIA 2019</p><details><summary>BibTeX</summary><pre>@article{zhao2019spondylolisthesis,
+  title = {Automatic spondylolisthesis grading from MRIs across modalities using faster adversarial recognition network},
+  author = {Zhao, Shen and Wu, Xi and Chen, Bo and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2019},
+  volume = {58},
+  pages = {101533},
+  doi = {10.1016/j.media.2019.101533}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1007/s12021-018-9365-1">Automated pathogenesis-based diagnosis of lumbar neural foraminal stenosis via deep multiscale multitask learning</a><p class="muted">Neuroinformatics 2018</p><details><summary>BibTeX</summary><pre>@article{han2018stenosis,
+  title = {Automated pathogenesis-based diagnosis of lumbar neural foraminal stenosis via deep multiscale multitask learning},
+  author = {Han, Zhongyi and Wei, Benzheng and Leung, Stephanie and Ben Nachum, Ilanit and Laidley, David and Li, Shuo},
+  journal = {Neuroinformatics},
+  year = {2018},
+  volume = {16},
+  pages = {325--337},
+  doi = {10.1007/s12021-018-9365-1}
+}</pre></details></article></div></section>
+<section class="archive-topic"><h3>Anatomy-aware spine AI</h3><div class="papers"><article class="paper"><a href="https://doi.org/10.1007/s11263-026-02852-w">Anatomy-aware text-visual fusion with dual-perspective prompts for fine-grained lumbar spine segmentation</a><p class="muted">IJCV 2026</p><details><summary>BibTeX</summary><pre>@article{lian2026anatomy,
+  title = {Anatomy-aware text-visual fusion with dual-perspective prompts for fine-grained lumbar spine segmentation},
+  author = {Lian, Sheng and Cai, Jianlong and Pan, Dengfeng and Chen, Guang-yong and Xu, Hao and Zhang, Fan and Fan, Guodong and Pei, Jialun and Li, Shuo},
+  journal = {International Journal of Computer Vision},
+  year = {2026},
+  volume = {134},
+  pages = {241},
+  doi = {10.1007/s11263-026-02852-w}
+}</pre></details></article>
+<article class="paper"><a href="https://papers.miccai.org/miccai-2026/0214-Paper0946.html">CPS4: Class Prompt driven Semi-Supervised Spine Segmentation with Class-specific Consistency Constraint</a><p class="muted">MICCAI 2026</p><details><summary>BibTeX</summary><pre>@inproceedings{pan2026cps4,
+  author = {Qingtao Pan and Hongzan Sun and Bing Ji and Shuo Li},
+  title = {{CPS4: Class Prompt driven Semi-Supervised Spine Segmentation with Class-specific Consistency Constraint}},
+  booktitle = {29th International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+  address = {Strasbourg, France},
+  year = {2026}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1109/JBHI.2025.3553935">VLD-Net: Localization and detection of the vertebrae from X-ray images by reinforcement learning with adaptive exploration mechanism and spine anatomy information</a><p class="muted">JBHI 2025</p><details><summary>BibTeX</summary><pre>@article{xiang2025vld,
+  title = {{VLD-Net}: Localization and detection of the vertebrae from X-ray images by reinforcement learning with adaptive exploration mechanism and spine anatomy information},
+  author = {Xiang, Shun and Zhang, Lei and Wang, Yuanquan and Zhou, Shoujun and Zhao, Xing and Zhang, Tao and Li, Shuo},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year = {2025},
+  volume = {29},
+  pages = {4969--4980},
+  doi = {10.1109/JBHI.2025.3553935}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/profile/Shuo-Li-42/publication/372469719_Attractive_deep_morphology-aware_active_contour_network_for_vertebral_body_contour_extraction_with_extensions_to_heterogeneous_and_semi-supervised_scenarios/links/64ba8d9595bbbe0c6e516cfe/Attractive-deep-morphology-aware-active-contour-network-for-vertebral-body-contour-extraction-with-extensions-to-heterogeneous-and-semi-supervised-scenarios.pdf">Attractive deep morphology-aware active contour network for vertebral body contour extraction with extensions to heterogeneous and semi-supervised scenarios</a><p class="muted">MedIA 2023</p><details><summary>BibTeX</summary><pre>@article{zhao2023attractive,
+  author = {Shen Zhao and Jinhong Wang and Xinxin Wang and Yikang Wang and Hanying Zheng and Bin Chen and An Zeng and Fuxin Wei and Sadeer Al-Kindi and Shuo Li},
+  title = {{Attractive deep morphology-aware active contour network for vertebral body contour extraction with extensions to heterogeneous and semi-supervised scenarios}},
+  journal = {Medical Image Analysis},
+  year = {2023},
+  volume = {89},
+  pages = {102906}
+}</pre></details></article>
+<article class="paper"><a href="https://drive.google.com/file/u/0/d/1hVtJNzDwkGFz5IbaLzm8Jcnqita6WVYS/view">X-CTRSNet: 3D cervical vertebra CT reconstruction and segmentation directly from 2D X-ray images</a><p class="muted">Knowledge-Based Systems 2022</p><details><summary>BibTeX</summary><pre>@article{ge2022ctrsnet,
+  author = {Rongjun Ge and Yuting He and Cong Xia and Chenchu Xu and Weiya Sun and Guanyu Yang and Junru Li and Zhihua Wang and Huazhong Shu and Hailing Yu and Daoqiang Zhang and Yang Chen and Limin Luo and Shuo Li and Yinsu Zhu},
+  title = {{X-CTRSNet: 3D cervical vertebra CT reconstruction and segmentation directly from 2D X-ray images}},
+  journal = {Knowledge-Based Systems},
+  year = {2022},
+  volume = {236},
+  pages = {107680}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.media.2020.101826">Automatic vertebrae recognition from arbitrary spine MRI images by a category-consistent self-calibration detection framework</a><p class="muted">MedIA 2021</p><details><summary>BibTeX</summary><pre>@article{zhao2020recognition,
+  title = {Automatic vertebrae recognition from arbitrary spine MRI images by a category-consistent self-calibration detection framework},
+  author = {Zhao, Shen and Wu, Xi and Chen, Bo and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {67},
+  pages = {101826},
+  doi = {10.1016/j.media.2020.101826}
+}</pre></details></article>
+<article class="paper"><a href="https://drive.google.com/file/u/0/d/1xFfw4rQs-IOKEtX4wHgdR_jcEzavsI8R/view">Axial-SpineGAN: simultaneous segmentation and diagnosis of multiple spinal structures on axial magnetic resonance imaging images</a><p class="muted">Phys. Med. Biol. 2021</p><details><summary>BibTeX</summary><pre>@article{gong2021axial,
+  author = {Hao Gong and Jianhua Liu and Shuo Li and Bo Chen},
+  title = {{Axial-SpineGAN: simultaneous segmentation and diagnosis of multiple spinal structures on axial magnetic resonance imaging images}},
+  journal = {Physics in Medicine \&amp; Biology},
+  year = {2021},
+  volume = {66},
+  pages = {115014}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/344585560_Sequential_Conditional_Reinforcement_Learning_for_Simultaneous_Vertebral_Body_Detection_and_Segmentation_with_Modeling_the_Spine_Anatomy">Sequential Conditional Reinforcement Learning for Simultaneous Vertebral Body Detection and Segmentation with Modeling the Spine Anatomy</a><p class="muted">MedIA 2020</p><details><summary>BibTeX</summary><pre>@article{zhang2020sequential,
+  author = {Dong Zhang and Bo Chen and Shuo Li},
+  title = {{Sequential Conditional Reinforcement Learning for Simultaneous Vertebral Body Detection and Segmentation with Modeling the Spine Anatomy}},
+  journal = {Medical Image Analysis},
+  year = {2020},
+  volume = {67},
+  pages = {101861}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.media.2018.08.005">Spine-GAN: Semantic segmentation of multiple spinal structures</a><p class="muted">MedIA 2018</p><details><summary>BibTeX</summary><pre>@article{han2018spinegan,
+  title = {{Spine-GAN}: Semantic segmentation of multiple spinal structures},
+  author = {Han, Zhongyi and Wei, Benzheng and Mercado, Ashley and Leung, Stephanie and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2018},
+  volume = {50},
+  pages = {23--35},
+  doi = {10.1016/j.media.2018.08.005}
+}</pre></details></article></div></section>
+<section class="archive-topic"><h3>Diagnosis and reporting</h3><div class="papers"><article class="paper"><a href="https://www.researchgate.net/publication/359926947_Reasoning_discriminative_dictionary-embedded_network_for_fully_automatic_vertebrae_tumor_diagnosis">Reasoning discriminative dictionary-embedded network for fully automatic vertebrae tumor diagnosis</a><p class="muted">MedIA 2022</p><details><summary>BibTeX</summary><pre>@article{zhao2022reasoning,
+  author = {Shen Zhao and Bin Chen and Heyou Chang and Bo Chen and Shuo Li},
+  title = {{Reasoning discriminative dictionary-embedded network for fully automatic vertebrae tumor diagnosis}},
+  journal = {Medical Image Analysis},
+  year = {2022},
+  volume = {79},
+  pages = {102456}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.media.2020.101872">Unifying neural learning and symbolic reasoning for spinal medical report generation</a><p class="muted">MedIA 2021</p><details><summary>BibTeX</summary><pre>@article{han2020report,
+  title = {Unifying neural learning and symbolic reasoning for spinal medical report generation},
+  author = {Han, Zhongyi and Wei, Benzheng and Xi, Xiaoming and Chen, Bo and Yin, Yilong and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {67},
+  pages = {101872},
+  doi = {10.1016/j.media.2020.101872}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/327234865_Towards_Automatic_Report_Generation_in_Spine_Radiology_using_Weakly_Supervised_Framework">Towards Automatic Report Generation in Spine Radiology using Weakly Supervised Framework</a><p class="muted">MICCAI 2018</p><details><summary>BibTeX</summary><pre>@inproceedings{han2018towards,
+  author = {Zhongyi Han and Benzheng Wei and Stephanie Leung and Jonathan Chung and Shuo Li},
+  title = {{Towards Automatic Report Generation in Spine Radiology using Weakly Supervised Framework}},
+  booktitle = {21th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  address = {Granada, Spain},
+  year = {2018}
+}</pre></details></article></div></section>
+<section class="archive-topic"><h3>Benchmarks, editorial, books and patents</h3><div class="papers"><article class="paper"><a href="https://doi.org/10.1016/j.media.2021.102115">Evaluation and comparison of accurate automated spinal curvature estimation algorithms with spinal anterior-posterior X-ray images: The AASCE2019 challenge</a><p class="muted">MedIA 2021</p><details><summary>BibTeX</summary><pre>@article{wang2021aasce,
+  title = {Evaluation and comparison of accurate automated spinal curvature estimation algorithms with spinal anterior-posterior X-ray images: The AASCE2019 challenge},
+  author = {Wang, Liansheng and Xie, Cong and Lin, Yi and Zhou, Hong-Yu and Chen, Kailin and Cheng, Dalong and Dubost, Florian and Collery, Benjamin and Khanal, Bidur and Khanal, Bishesh and Tao, Rong and Xu, Shangliang and Upadhyay Bharadwaj, Upasana and Zhong, Zhusi and Li, Jie and Wang, Shuxin and Li, Shuo},
+  journal = {Medical Image Analysis},
+  year = {2021},
+  volume = {72},
+  pages = {102115},
+  doi = {10.1016/j.media.2021.102115}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.media.2016.08.005">Evaluation and Comparison of 3D Intervertebral Disc Localization and Segmentation Methods for 3D T2 MR Data: A Grand Challenge</a><p class="muted">MedIA 2017</p><details><summary>BibTeX</summary><pre>@article{zheng2017evaluation,
+  author = {Guoyan Zheng and Chengwen Chu and Bulat Ibragimov and Robert Korez and Tomaz Vrtovec and Hugo Hutt and Richard Everson and Judith Meakin and Isabel Lsopez Andrade and Ben Glocker and Hao Chen and Qi Dou and Pheng-Ann Heng and Chunliang Wang and Daniel Forsberg and Ales Neubert and Jurgen Fripp and Martin Urschler and Darko Stern and Maria Wimmer and Alexey A. Novikov and Daniel L. Belavy and Hui Cheng and Gabriele Armbrecht and Dieter Felsenberg and Shuo Li},
+  title = {{Evaluation and Comparison of 3D Intervertebral Disc Localization and Segmentation Methods for 3D T2 MR Data: A Grand Challenge}},
+  journal = {Medical Image Analysis},
+  year = {2017},
+  volume = {35},
+  pages = {327--344},
+  doi = {10.1016/j.media.2016.08.005}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1016/j.compmedimag.2015.12.006">A multi-center milestone study of clinical vertebral CT segmentation</a><p class="muted">CMIG 2016</p><details><summary>BibTeX</summary><pre>@article{yao2016ct,
+  title = {A multi-center milestone study of clinical vertebral CT segmentation},
+  author = {Yao, Jianhua and Burns, Joseph E. and Forsberg, Daniel and Seitel, Alexander and Rasoulian, Abtin and Abolmaesumi, Purang and Hammernik, Kerstin and Urschler, Martin and Ibragimov, Bulat and Korez, Robert and Vrtovec, Tomaž and Castro-Mateos, Isaac and Pozo, Jose M. and Frangi, Alejandro F. and Summers, Ronald M. and Li, Shuo},
+  journal = {Computerized Medical Imaging and Graphics},
+  year = {2016},
+  volume = {49},
+  pages = {16--28},
+  doi = {10.1016/j.compmedimag.2015.12.006}
+}</pre></details></article>
+<article class="paper"><a href="https://www.researchgate.net/publication/280740581_Guest_Editorial_Special_Issue_on_Spine_Imaging_Image-Based_Modeling_and_Image_Guided_Intervention">Guest Editorial: Special Issue on Spine Imaging, Image-Based Modeling, and Image Guided Intervention</a><p class="muted">IEEE TMI 2015</p><details><summary>BibTeX</summary><pre>@article{li2015guest,
+  author = {Shuo Li and Jianhua Yao and Nassir Navab},
+  title = {{Guest Editorial: Special Issue on Spine Imaging, Image-Based Modeling, and Image Guided Intervention}},
+  journal = {IEEE Transaction on Medical Imaging},
+  year = {2015},
+  volume = {34},
+  number = {8}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1007/978-3-319-07269-2">Computational Methods and Clinical Applications for Spine Imaging</a><p class="muted">Springer 2015 (book)</p><details><summary>BibTeX</summary><pre>@book{yao2015computational,
+  author = {Jack Yao and Tobias Klinder and Shuo Li},
+  title = {{Computational Methods and Clinical Applications for Spine Imaging}},
+  publisher = {Springer},
+  year = {2015},
+  isbn = {978-3-319-07269-2},
+  doi = {10.1007/978-3-319-07269-2},
+  note = {series: LNCVB, Vol.17}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1007/978-3-319-12508-4">Spinal Imaging and Image Analysis</a><p class="muted">Springer 2015 (book)</p><details><summary>BibTeX</summary><pre>@book{li2015spinal,
+  author = {Shuo Li and Jack Yao},
+  title = {{Spinal Imaging and Image Analysis}},
+  publisher = {Springer},
+  year = {2015},
+  isbn = {978-3-319-12508-4},
+  doi = {10.1007/978-3-319-12508-4},
+  note = {series: LNCVB, Vol 18}
+}</pre></details></article>
+<article class="paper"><a href="https://doi.org/10.1007/978-3-319-14148-0">Recent Advances in Computational Methods and Clinical Applications for Spine Imaging</a><p class="muted">Springer 2015 (book)</p><details><summary>BibTeX</summary><pre>@book{yao2015recent,
+  author = {Jianhua Yao and Ben Glocker and Tobias Klinder and Shuo Li},
+  title = {{Recent Advances in Computational Methods and Clinical Applications for Spine Imaging}},
+  publisher = {Springer},
+  year = {2015},
+  isbn = {978-3-319-14148-0},
+  doi = {10.1007/978-3-319-14148-0},
+  note = {series: LNCVB, Vol.20}
+}</pre></details></article>
+<article class="paper"><strong>Multi-modality vertebra recognition</strong> <a href="https://case.edu/engineering/about/faculty-and-staff-directory/shuo-li">Faculty patent listing</a><p class="muted">Patent 2015</p><details><summary>BibTeX</summary><pre>@misc{li2015multi,
+  author = {Shuo Li and Yungliang Cai and Said Osman and Mark Landis and Manas Sharma},
+  title = {{Multi-modality vertebra recognition}},
+  year = {2015},
+  howpublished = {Patent},
+  note = {Application Number: US 14/701,769, 2015.}
+}</pre></details></article>
+<article class="paper"><strong>Systems and methods for a predictive intervertebral disc degeneration detection engine</strong> <a href="https://case.edu/engineering/about/faculty-and-staff-directory/shuo-li">Faculty patent listing</a><p class="muted">Patent 2014</p><details><summary>BibTeX</summary><pre>@misc{li2014systems,
+  author = {Shuo Li and Sudhakar Tummala and Kengyeow Tay and Walter Romano and Derek Ho and Said Osman},
+  title = {{Systems and methods for a predictive intervertebral disc degeneration detection engine}},
+  year = {2014},
+  howpublished = {Patent},
+  note = {Application Number: \#61/925755, 2014.}
+}</pre></details></article></div></section></details></section>
+</main>
+<script>
+  function openPublicationArchive() {
+    if (location.hash === '#all-publications') {
+      document.getElementById('publication-archive').open = true;
+    }
+  }
+  openPublicationArchive();
+  window.addEventListener('hashchange', openPublicationArchive);
+</script>
+<footer class="dark"><div class="wrap"><span>SpineWeb · Shuo Li and collaborators</span><a href="#top">Back to top</a></div></footer>
+</body></html>
