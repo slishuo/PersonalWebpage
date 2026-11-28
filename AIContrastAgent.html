@@ -1,0 +1,153 @@
+<!doctype html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shuo Li's pioneering research in virtual contrast imaging, from non-contrast cine MRI for infarct detection to dynamic contrast enhancement world models.">
+  <title>Shuo Li · Virtual Contrast Imaging</title>
+<style>
+:root { color-scheme: light; --navy: #0b1c30; --panel: #142c44; --ink: #162c41; --muted: #465c70; --blue: #145780; --sky: #a6d6f3; --line: #cbd9e5; --wash: #edf5fa; }
+  * { box-sizing: border-box; }
+body { margin: 0; background: white; color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: -.035em; }
+h3 { font-size: 1.2rem; }
+p + p { margin-top: .75rem; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+section[id] { scroll-margin-top: 1rem; }
+.wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.dark { background: var(--navy); color: white; }
+.dark a { color: var(--sky); }
+.header, nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.4rem; }
+.header { justify-content: space-between; padding-block: 1.3rem; border-bottom: 1px solid #38536b; }
+.brand { font-weight: 750; text-decoration: none; }
+nav a { font-size: .9rem; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 6.5rem); }
+h1 { font-size: clamp(3.7rem, 9vw, 7rem); letter-spacing: -.075em; }
+.subtitle { margin-top: .55rem; color: var(--sky); font-size: clamp(1.4rem, 3vw, 2.15rem); font-weight: 650; line-height: 1.2; }
+.intro { max-width: 56ch; margin-top: 1.25rem; color: #d7e4ee; }
+.press-link { margin-block: .9rem 1.4rem; font-size: .92rem; font-weight: 650; }
+.button { display: inline-block; padding: .65rem 1rem; border-radius: .3rem; background: var(--sky); color: var(--navy) !important; font-weight: 750; text-decoration: none; }
+.button:hover { background: white; }
+.feature { padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid #55728a; border-radius: .55rem; background: var(--panel); }
+.eyebrow { margin-bottom: .65rem; color: var(--blue); font-size: .77rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.dark .eyebrow { color: var(--sky); }
+.feature h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.feature figcaption { margin-top: .8rem; color: #d7e4ee; }
+.flow { display: grid; grid-template-columns: 1fr auto 1.2fr; align-items: center; gap: .65rem; margin-block: 1.2rem; font-size: .85rem; }
+.flow-label { padding: .65rem; border: 1px solid #69879d; border-radius: .3rem; text-align: center; }
+.section { padding-block: clamp(2.5rem, 6vw, 4.25rem); }
+.wash { background: var(--wash); }
+.section h2 { margin-bottom: 1rem; }
+.section p { max-width: 75ch; }
+.section a { font-weight: 650; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.4rem; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { border-top: 2px solid var(--line); padding-top: 1rem; }
+.card p:not(.eyebrow) { margin-top: .65rem; color: var(--muted); }
+.publications { padding-left: 1.2rem; }
+.publications li + li { margin-top: .6rem; }
+footer { padding-block: 1.35rem; border-top: 1px solid var(--line); }
+@media (max-width: 740px) { .hero, .grid, .grid.two { grid-template-columns: 1fr; } .header { align-items: flex-start; } }
+</style>
+  </head>
+  <body id="top">
+  <div class="dark">
+<header class="wrap header">
+  <a class="brand" href="#top">Virtual Contrast Imaging</a>
+<nav aria-label="Main navigation">
+<a href="index.html">&larr; Home</a>
+  <a href="#first-study">2017 Milestone</a>
+  <a href="#impact">Field Impact</a>
+  <a href="#research">Research</a>
+  <a href="#publications">Publications</a>
+  </nav>
+  </header>
+  <section class="wrap hero" aria-labelledby="hero-title">
+  <div>
+  <h1 id="hero-title">Shuo Li</h1>
+  <p class="subtitle">Pioneering AI for Virtual Contrast Imaging</p>
+<p class="intro">In 2017, Shuo Li’s team published the first deep learning study for pixel-level detection of myocardial infarction from non-contrast cine MRI. The team went on to develop virtual enhancement methods for cardiac and abdominal imaging and introduced a world model for predicting how MRI contrast enhancement evolves over time.</p>
+  <p class="press-link"><a href="https://www.nature.com/articles/d41586-024-01132-2">Featured in Nature Outlook</a></p>
+  <div class="actions">
+  <a class="button" href="https://arxiv.org/abs/1706.03182">Read the 2017 MICCAI paper</a>
+<a href="#research">Explore the research</a>
+</div>
+</div>
+<aside class="feature" aria-labelledby="featured-title">
+<p class="eyebrow">Featured Research · CVPR 2026</p>
+  <h2 id="featured-title">MRI Contrast Enhancement Kinetics World Model</h2>
+<figure>
+<div class="flow" role="img" aria-label="The model predicts multiple enhancement phases from non-contrast MRI.">
+<span class="flow-label">Non-contrast MRI</span>
+<span aria-hidden="true">→</span>
+  <span class="flow-label">Predicted enhancement phases</span>
+</div>
+<figcaption>The model generates a sequence of images showing how contrast enhancement changes over time.</figcaption>
+  </figure>
+  </aside>
+  </section>
+  </div>
+  <main>
+  <section class="wash" id="first-study" aria-labelledby="first-title">
+  <div class="wrap section">
+  <p class="eyebrow">2017 · MICCAI</p>
+  <h2 id="first-title">The First Deep Learning Study for Pixel-Level Infarct Detection from Non-Contrast Cine MRI</h2>
+  <p>Shuo Li’s team used motion information from cine MRI to identify the location and extent of myocardial infarction at the pixel level. This work laid the foundation for the team’s subsequent studies on infarct quantification and AI-generated contrast enhancement.</p>
+<p><a href="https://arxiv.org/abs/1706.03182">Read the original paper</a></p>
+  </div>
+  </section>
+  <section class="wrap section" id="impact" aria-labelledby="impact-title">
+  <h2 id="impact-title">Recognition and Field Impact</h2>
+  <div class="grid two">
+  <article class="card">
+  <p class="eyebrow">Nature Outlook · April 18, 2024</p>
+  <h3><a href="https://www.nature.com/articles/d41586-024-01132-2">AI’s keen diagnostic eye</a></h3>
+  <p>Neil Savage’s feature highlights Shuo Li’s research in a broader look at how deep learning could reduce reliance on chemical contrast agents in medical imaging.</p>
+  </article>
+  <article class="card">
+  <h3>A Growing Research Field</h3>
+  <p>Independent teams have investigated virtual enhancement and contrast-dose reduction across organs and imaging modalities. A 2019 study explored virtual contrast enhancement in brain MRI. A 2026 scoping review surveyed synthetic contrast in both CT and MRI.</p>
+  <p class="actions">
+  <a href="https://pubmed.ncbi.nlm.nih.gov/31261293/">2019 brain MRI study</a>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/42026333/">2026 scoping review</a>
+  </p>
+  </article>
+  </div>
+  </section>
+  <section class="wash" id="research" aria-labelledby="research-title">
+  <div class="wrap section">
+  <h2 id="research-title">Research Directions</h2>
+  <div class="grid">
+  <article class="card">
+  <h3>Cardiac MRI</h3>
+  <p>Detecting and quantifying myocardial injury from non-contrast scans, including AI-generated late gadolinium enhancement for scar assessment.</p>
+</article>
+<article class="card">
+  <h3>Liver and Abdominal MRI</h3>
+<p>Generating virtual enhancement from non-contrast MRI and evaluating its use for lesion detection and segmentation.</p>
+  </article>
+  <article class="card">
+  <h3>Dynamic Contrast Enhancement</h3>
+<p>Modeling contrast kinetics and predicting multiple enhancement phases from non-contrast images.</p>
+  </article>
+  </div>
+  </div>
+  </section>
+  <section class="wrap section" id="publications" aria-labelledby="publications-title">
+  <h2 id="publications-title">Selected Publications</h2>
+  <ul class="publications">
+  <li>Kong et al. <cite>MRI Contrast Enhancement Kinetics World Model.</cite> CVPR, 2026.</li>
+  <li>Xu et al. <a href="https://arxiv.org/abs/1706.03182"><cite>Direct Detection of Pixel-Level Myocardial Infarction Areas via a Deep-Learning Algorithm.</cite></a> MICCAI, 2017.</li>
+  </ul>
+  <p><a href="https://case.edu/engineering/about/faculty-and-staff-directory/shuo-li">All publications on Shuo Li’s faculty profile</a></p>
+  </section>
+  </main>
+  <footer>
+  <div class="wrap"><strong>Shuo Li</strong> · Virtual Contrast Imaging</div>
+</footer>
+</body>
+</html>
