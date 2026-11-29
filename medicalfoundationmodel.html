@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research by Shuo Li and collaborators on medical vision pretraining, vision-language learning, foundation model adaptation, and clinical imaging.">
+  <title>Medical Vision Foundation Models | Shuo Li</title>
+  <style>
+    :root {
+      --paper: #f4f7f8;
+      --white: #fff;
+      --ink: #17263a;
+      --muted: #4e626f;
+      --rule: #ccd9de;
+      --navy: #102635;
+      --teal: #08777a;
+      --mint: #a7e5de;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    a { color: var(--teal); text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid #b06c30;
+      outline-offset: 4px;
+    }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    h1, h2, h3, h4 { font: 400 1.5rem/1.16 Georgia, serif; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .top .wrap, nav, footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem 1.25rem;
+    }
+    .top .wrap { min-height: 62px; padding-block: .7rem; }
+    .brand {
+      color: var(--ink);
+      font-weight: 720;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav { overflow-x: auto; }
+    nav a { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+    .label {
+      color: var(--teal);
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: clamp(1.5rem, 6vw, 4.5rem);
+      padding-block: clamp(3.3rem, 8vw, 6.5rem);
+    }
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.75rem);
+      letter-spacing: -.055em;
+      margin-bottom: .24em;
+    }
+    .lede { font: 1.24rem/1.5 Georgia, serif; color: var(--muted); max-width: 36ch; }
+    .hero svg { display: block; width: 100%; height: auto; }
+    figcaption { color: var(--muted); font-size: .88rem; }
+    .hero figcaption { margin-top: .65rem; }
+    .featured { background: var(--navy); color: #f5fbfc; padding-block: 3.2rem; }
+    .featured a, .featured .label { color: var(--mint); }
+    .featured h2 {
+      font-size: clamp(2rem, 4.7vw, 3.65rem);
+      letter-spacing: -.04em;
+      margin-bottom: .65rem;
+    }
+    .featured .authors { margin-block: .8rem; color: #c2d6df; font-size: .92rem; }
+    .split { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2rem; }
+    .layer { padding-block: 2.8rem; border-bottom: 1px solid var(--rule); }
+    .layer-heading h2 { font-size: 1.45rem; margin-bottom: .45rem; }
+    .layer-heading p { color: var(--muted); font-size: .91rem; }
+    .story h3 { font-size: clamp(1.65rem, 3.6vw, 2.5rem); letter-spacing: -.025em; }
+    .story > p { color: var(--muted); margin: .65rem 0 1.2rem; max-width: 69ch; }
+    .story > h3:not(:first-child) { margin-top: 2.3rem; }
+    .paper { padding-block: 1rem; border-top: 1px solid var(--rule); }
+    .paper h4 { margin-block: .25rem .35rem; }
+    .paper p:not(.label) { max-width: 68ch; }
+    .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .55rem; font-size: .9rem; }
+    .paper-figure {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      margin: 1rem 0 1.5rem;
+    }
+    .paper-figure > a { display: block; padding: .85rem; text-align: center; }
+    .paper-figure img { display: block; width: 100%; height: auto; }
+    .paper-figure figcaption { padding: .65rem 1rem 1rem; }
+    .more { padding-block: 2.4rem; }
+    summary { cursor: pointer; font-weight: 720; color: var(--teal); }
+    li + li { margin-top: .4rem; }
+    footer { padding-block: 1.25rem; background: var(--navy); color: #f5fbfc; }
+    footer a { color: var(--mint); }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 34px); }
+      .hero, .split { grid-template-columns: 1fr; }
+      .split { gap: 1rem; }
+      .top .wrap { flex-wrap: wrap; }
+      html { scroll-padding-top: 7rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="https://slishuo.github.io/PersonalWebpage/">Home · Shuo Li</a>
+      <nav aria-label="Research sections">
+        <a href="#signals">Signals</a>
+        <a href="#adaptation">Adaptation</a>
+        <a href="#reasoning">Reasoning</a>
+        <a href="#impact">Impact</a>
+        <a href="#more">Publications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Medical Vision Foundation Models</h1>
+        <p class="lede">Learning from anatomy and language, adapting to new imaging tasks, and reasoning from clinical findings.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 410 280" role="img" aria-labelledby="anatomy-title anatomy-desc">
+          <title id="anatomy-title">Anatomical correspondence across patients</title>
+          <desc id="anatomy-desc">Two differently shaped body outlines with lines joining corresponding landmarks.</desc>
+          <rect x="1" y="1" width="408" height="278" rx="13" fill="#e7f0f1" stroke="#ccd9de"/>
+          <g fill="#f9fcfc" stroke="#35616d" stroke-width="2.5">
+            <circle cx="105" cy="55" r="20"/>
+            <path d="M90 78 Q69 83 60 103 L50 155 L63 158 L80 120 L82 163 L76 231 L96 231 L105 176 L113 231 L133 231 L128 161 L129 121 L146 158 L158 153 L150 103 Q140 83 119 78Z"/>
+            <circle cx="305" cy="55" r="22"/>
+            <path d="M288 80 Q257 86 250 105 L238 157 L251 162 L273 125 L271 168 L267 229 L287 229 L304 176 L321 229 L343 229 L338 168 L337 125 L360 163 L374 158 L362 105 Q354 87 322 80Z"/>
+          </g>
+          <g fill="none" stroke="#08777a" stroke-width="1.6" stroke-dasharray="5 5">
+            <path d="M105 101 C163 78 246 77 305 105"/>
+            <path d="M96 136 C159 114 239 123 291 142"/>
+            <path d="M115 157 C177 176 265 177 320 161"/>
+          </g>
+          <g fill="#08777a" stroke="#fff" stroke-width="1.5">
+            <circle cx="105" cy="101" r="5"/>
+            <circle cx="96" cy="136" r="5"/>
+            <circle cx="115" cy="157" r="5"/>
+            <circle cx="305" cy="105" r="5"/>
+            <circle cx="291" cy="142" r="5"/>
+            <circle cx="320" cy="161" r="5"/>
+          </g>
+        </svg>
+        <figcaption>Different patients share corresponding anatomy. Finding reliable matches between image regions gives a model a signal for pretraining.</figcaption>
+      </figure>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featured-title">
+      <div class="wrap split">
+        <div>
+          <p class="label">Featured research</p>
+          <p>IEEE TPAMI · 2025</p>
+        </div>
+        <div>
+          <h2 id="featured-title">Learn reliable anatomical correspondences</h2>
+          <p>Corresponding structures can look different across scans, while distinct structures can look alike. GEMINI uses a homeomorphism prior to discover more reliable correspondences for dense contrastive learning.</p>
+          <p class="authors">Yuting He, Boyu Wang, Rongjun Ge, Yang Chen, Guanyu Yang, and <strong>Shuo Li</strong></p>
+          <div class="links">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40031596/">Journal article</a>
+            <a href="https://arxiv.org/pdf/2502.05282">Paper PDF and method figures</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split layer" id="signals" aria-labelledby="signals-title">
+      <header class="layer-heading">
+        <h2 id="signals-title">Signals</h2>
+        <p>Where does the supervision come from?</p>
+      </header>
+      <div class="story">
+        <h3>Learn from structure across scans</h3>
+        <p>Geometric correspondences connect related anatomy across 3D scans. At finer scales, pretraining also needs to preserve relationships among nearby image features.</p>
+
+        <article class="paper">
+          <p class="label">CVPR 2023</p>
+          <h4>GVSL</h4>
+          <p>Geometric matching guides self-supervised learning of corresponding regions across 3D medical images.</p>
+          <div class="links"><a href="https://x-ark.github.io/">Paper, code, and project</a></div>
+        </article>
+
+        <figure class="paper-figure">
+          <a href="https://x-ark.github.io/index_files/images/framework.png">
+            <img loading="lazy" src="https://x-ark.github.io/index_files/images/framework.png"
+                 alt="GVSL framework showing geometric matching and self-restoration during pretraining">
+          </a>
+          <figcaption>GVSL combines geometric matching and self-restoration to learn global and local features. He et al., CVPR 2023. <a href="https://x-ark.github.io/">Original source</a>.</figcaption>
+        </figure>
+
+        <article class="paper">
+          <p class="label">ICCV 2025</p>
+          <h4>COVER</h4>
+          <p>Vector contrastive learning uses displacement regression and feature-distance modeling to preserve local relationships during pixel-level pretraining.</p>
+          <div class="links">
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/html/He_Vector_Contrastive_Learning_For_Pixel-Wise_Pretraining_In_Medical_Vision_ICCV_2025_paper.html">Paper</a>
+            <a href="https://arxiv.org/pdf/2506.20850#page=1">Figure 1</a>
+            <a href="https://github.com/YutingHe-list/COVER">Code</a>
+          </div>
+        </article>
+
+        <h3>From image–text alignment to segmentation</h3>
+        <p>Clinical descriptions can guide what a representation learns. They can also specify which structures a model should segment.</p>
+
+        <article class="paper">
+          <p class="label">MICCAI 2023</p>
+          <h4>KoBo</h4>
+          <p>Brings clinical knowledge into contrastive learning to account for semantic overlap among medical images and reports.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2307.07246">Paper</a>
+            <a href="https://github.com/ChenXiaoFei-CS/KoBo">Code</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="label">IEEE JBHI 2025</p>
+          <h4>MedFILIP</h4>
+          <p>Uses disease attributes extracted from reports to support finer-grained image–text alignment.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1109/JBHI.2025.3528196">Paper</a>
+            <a href="https://arxiv.org/abs/2501.10775">Open version</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="label">AAAI 2025</p>
+          <h4>DuSSS</h4>
+          <p>Qingtao Pan and collaborators use text-guided supervision to improve pseudo-labels for semi-supervised medical image segmentation.</p>
+          <div class="links">
+            <a href="https://ojs.aaai.org/index.php/AAAI/article/view/32674">Paper</a>
+            <a href="https://ojs.aaai.org/index.php/AAAI/article/download/32674/34829#page=1">Figure 1</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="label">NeurIPS 2026</p>
+          <h4>RADAR</h4>
+          <p>Uses BiomedCLIP to ground a text description in image features, then generates text, point, and mask prompts for MedSAM2.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2610.14944">Paper</a>
+            <a href="https://arxiv.org/pdf/2610.14944">PDF and framework figure</a>
+            <a href="https://github.com/JGuiidev/RADAR">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap split layer" id="adaptation" aria-labelledby="adaptation-title">
+      <header class="layer-heading">
+        <h2 id="adaptation-title">Understanding &amp; Adaptation</h2>
+        <p>What do pretrained models learn, and how can they transfer?</p>
+      </header>
+      <div class="story">
+        <h3>Study representations across modalities and tasks</h3>
+        <p>Multimodal pretraining raises questions about how representations are organized. In specific medical tasks, adaptation also has to address unfamiliar inputs and uncertain outputs.</p>
+
+        <article class="paper">
+          <p class="label">ACM KDD 2026</p>
+          <h4>Emergent modular representations</h4>
+          <p>Investigates how modular representations emerge in medical vision foundation models trained across modalities.</p>
+          <div class="links"><a href="https://arxiv.org/abs/2605.21861">Paper</a></div>
+        </article>
+
+        <article class="paper">
+          <p class="label">Knowledge-Based Systems 2026</p>
+          <h4>SCULPT</h4>
+          <p>Uses semantic-aware causal prompt tuning to detect out-of-distribution cases in whole-slide pathology images.</p>
+          <div class="links">
+            <a href="https://case.edu/engineering/about/faculty-and-staff-directory/shuo-li">Publication record</a>
+            <a href="https://slishuo.github.io/PersonalWebpage/CausalLearningForMedicalImaging.html">Causal learning research</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="label">MICCAI 2025</p>
+          <h4>E-BayesSAM</h4>
+          <p>Adapts SAM for uncertainty-aware ultrasound segmentation using efficient Bayesian inference and KAN-based interpretation.</p>
+          <div class="links">
+            <a href="https://papers.miccai.org/miccai-2025/paper/2131_paper.pdf">Paper and qualitative results</a>
+            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5669479">Related work · ETU-SAM</a>
+            <a href="https://slishuo.github.io/PersonalWebpage/KANforMedicalImaging.html">KAN research</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap split layer" id="reasoning" aria-labelledby="reasoning-title">
+      <header class="layer-heading">
+        <h2 id="reasoning-title">Reasoning</h2>
+        <p>How do imaging findings support a diagnosis?</p>
+      </header>
+      <div class="story">
+        <h3>Connect CMR findings to diagnostic reasoning</h3>
+        <p>Cardiac MR interpretation requires linking findings across images to a diagnosis. These projects study explicit diagnostic reasoning and explainable vision-language diagnosis in CMR.</p>
+
+        <article class="paper">
+          <p class="label">npj Digital Medicine 2026</p>
+          <h4>Explicit chain of diagnosis</h4>
+          <p>Uses a large reasoning model to organize CMR interpretation into intermediate diagnostic steps.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1038/s41746-026-03175-3">Paper and case figures</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="label">CVPR 2026</p>
+          <h4>CMR-RD</h4>
+          <p>A vision-language approach to explainable CMR diagnosis that addresses long-tailed diagnostic categories.</p>
+          <div class="links">
+            <a href="https://dblp1.uni-trier.de/rec/conf/cvpr/LiQTJL26.html">Paper record</a>
+          </div>
+        </article>
+
+        <div class="links">
+          <a href="https://slishuo.github.io/PersonalWebpage/CardiovascularImagingAI.html">Explore Cardiovascular Imaging AI →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split layer" id="impact" aria-labelledby="impact-title">
+      <header class="layer-heading">
+        <h2 id="impact-title">Impact</h2>
+        <p>Can one model improve CT across acquisition settings?</p>
+      </header>
+      <div class="story">
+        <h3>Recover detail from non-ideal CT measurements</h3>
+        <p>TAMP uses physics-driven simulation for pretraining and evaluates enhancement across low-dose, limited-angle, and sparse-view CT.</p>
+
+        <figure class="paper-figure">
+          <a class="external-figure" href="https://www.nature.com/articles/s41467-026-73943-y/figures/2">
+            <img loading="lazy"
+                 src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-73943-y/MediaObjects/41467_2026_73943_Fig2_HTML.png"
+                 alt="TAMP Figure 2 with CT enhancement comparisons across acquisition settings">
+          </a>
+          <figcaption>Panel e compares anatomical detail and artifacts across enhancement methods. Ge et al., Nature Communications 2026. <a href="https://www.nature.com/articles/s41467-026-73943-y/figures/2">Figure 2</a> · <a href="https://doi.org/10.1038/s41467-026-73943-y">Paper</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap split more" id="more" aria-labelledby="more-title">
+      <header class="layer-heading">
+        <h2 id="more-title">Publications</h2>
+      </header>
+      <div>
+        <details>
+          <summary>More publications</summary>
+          <ul>
+            <li><a href="https://nips.cc/media/neurips-2026/Slides/150457.pdf">When Catastrophic Inheritance Meets Forgetting in Continual Adaptation of Foundation Models</a>. NeurIPS, 2026.</li>
+            <li>Anatomy-based Self-supervised Pre-training for Scale-robust Hierarchical Representations in Chest X-rays. MICCAI, 2025.</li>
+            <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5669479">ETU-SAM: Efficient and Transparent Uncertainty Estimation for Segment Anything Model in Ultrasound Segmentation</a>. Biomedical Signal Processing and Control, 2026.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://case.edu/engineering/about/faculty-and-staff-directory/shuo-li">Full publication list →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Shuo Li · iSMed Lab</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const figureImage = document.querySelector(".external-figure img");
+    const showSourceLink = () => {
+      figureImage.parentElement.textContent = "View Figure 2 at Nature Communications";
+    };
+
+    figureImage.addEventListener("error", showSourceLink, { once: true });
+    if (figureImage.complete && figureImage.naturalWidth === 0) {
+      showSourceLink();
+    }
+  </script>
+</body>
+</html>
