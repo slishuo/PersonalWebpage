@@ -5,7 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Name | Personal Homepage</title>
   <link rel="stylesheet" href="style.css">
-  </head>
+  <style>
+    .recent-updates { max-width: 850px; margin: 0 auto; padding: 42px 22px 34px; }
+    .recent-updates h2 { margin: 0 0 16px; font-size: 1.5rem; }
+    .recent-updates [hidden] { display: none; }
+    .recent-updates__slides { display: grid; }
+    .recent-updates__slide {
+      grid-area: 1 / 1;
+      box-sizing: border-box;
+      padding: clamp(22px, 5vw, 44px);
+      border-radius: 14px;
+      background: linear-gradient(118deg, #102e49, #184e75);
+      color: #fff;
+    }
+    .recent-updates[data-ready] .recent-updates__slide[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+    .recent-updates__slide h3 { margin: 0 0 10px; font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.2; }
+    .recent-updates__source { margin: 0 0 12px; color: #d5e8f7; font-size: .95rem; }
+    .recent-updates__slide a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .recent-updates__controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .recent-updates__controls button {
+      min-width: 44px; min-height: 44px; padding: 6px 14px;
+      border: 1px solid #cbd8e1; border-radius: 8px; background: #fff;
+      color: #123d5e; font: inherit; cursor: pointer;
+    }
+    .recent-updates__controls button:hover { background: #edf5fb; }
+    .recent-updates :is(a, button):focus-visible { outline: 3px solid #438fc5; outline-offset: 4px; }
+    .recent-updates__position { margin-left: auto; color: #40566a; font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: no-preference) {
+      .recent-updates[data-ready] .recent-updates__slide:not([hidden]) > * { animation: recent-fade 360ms ease-out; }
+      @keyframes recent-fade { from { opacity: .45; } to { opacity: 1; } }
+    }
+    .recent-updates:not([data-ready]) .recent-updates__slides { display: flex; flex-direction: column; gap: 12px; }
+  </style>
+</head>
   <body>
   <header class="hero">
   <img class="avatar" src="https://github.com/slishuo.png" alt="Profile photo">
@@ -20,6 +55,161 @@
   </ul>
   </header>
   <main>
+  <section class="recent-updates" id="recent-updates" aria-labelledby="recent-updates-title">
+    <h2 id="recent-updates-title">Featured in the News</h2>
+    <div class="recent-updates__slides" id="recent-updates-slides">
+      <!-- Add new news coverage at the top of this list. -->
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2026-09-21">Sep 21, 2026</time></p>
+        <h3>Teaching with AI at Case Western Reserve</h3>
+        <a href="https://case.edu/news/evolving-curriculum-learn-about-5-cwru-courses-integrating-ai">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2026-08-28">Aug 28, 2026</time></p>
+        <h3>Shuo Li joins the NIH National Library of Medicine board</h3>
+        <a href="https://case.edu/news/engineerings-shuo-li-serve-board-member-national-library-medicine-nlm">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">Computer Vision News · <time datetime="2026-07-08">Jul 8, 2026</time></p>
+        <h3>Advice for early-career researchers at CVPR 2026</h3>
+        <a href="https://www.rsipvision.com/ComputerVisionNews-2026July/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">Crain’s Cleveland Business · <time datetime="2026-06-08">Jun 8, 2026</time></p>
+        <h3>Crain’s names Shuo Li a notable engineering leader</h3>
+        <a href="https://www.crainscleveland.com/recognitions/notable/ccl-meet-the-leaders-architecture-engineering-construction-2026/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">Think Magazine · CWRU · <time datetime="2025-10-21">Oct 21, 2025</time></p>
+        <h3>Using AI to predict cardiovascular disease before symptoms</h3>
+        <a href="https://case.edu/news/ai-we-can-strive-predict-illnesses-they-start-and-save-lives">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2025-09-05">Sep 5, 2025</time></p>
+        <h3>Shuo Li elected to the IAMBE College of Fellows</h3>
+        <a href="https://case.edu/news/cwrus-shuo-li-elected-fellow-international-academy-medical-and-biological-engineering">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">Case School of Engineering · <time datetime="2025-05-09">May 9, 2025</time></p>
+        <h3>Shuo Li receives the Faculty Research Award</h3>
+        <a href="https://www.youtube.com/watch?v=UFqeEPjAzj0">Watch video →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">Case School of Engineering · <time datetime="2025-04-02">Apr 2, 2025</time></p>
+        <h3>Shuo Li inducted into the AIMBE College of Fellows</h3>
+        <a href="https://case.edu/engineering/about/news/shuo-li-inducted-2025-class-aimbe-college-fellows">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2025-04-02">Apr 2, 2025</time></p>
+        <h3>How AI is changing medical imaging</h3>
+        <a href="https://thedaily.case.edu/research-brief-meet-a-researcher-harnessing-artificial-intelligence-to-transform-medical-imaging/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2025-02-19">Feb 19, 2025</time></p>
+        <h3>Five CWRU researchers named NAI Senior Members</h3>
+        <a href="https://thedaily.case.edu/national-academy-of-inventors-names-five-cwru-researchers-to-2025-class-of-senior-members/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">Case School of Engineering · <time datetime="2025-01-16">Jan 16, 2025</time></p>
+        <h3>Shuo Li elected SPIE Fellow for work in medical AI</h3>
+        <a href="https://engineering.case.edu/news/shuo-li-elected-spie-fellow-pioneering-work-medical-ai">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2025-01-14">Jan 14, 2025</time></p>
+        <h3>Predicting cardiovascular risk with AI and CT</h3>
+        <a href="https://thedaily.case.edu/researchers-harness-ai-to-predict-cardiovascular-risk-from-ct-scans/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2024-05-20">May 20, 2024</time></p>
+        <h3>Exploring how AI can improve health care</h3>
+        <a href="https://thedaily.case.edu/biomedical-engineerings-shuo-li-explores-health-benefits-of-artificial-intelligence/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2024-04-30">Apr 30, 2024</time></p>
+        <h3>Nature coverage examines what medical AI can detect</h3>
+        <a href="https://thedaily.case.edu/biomedical-engineerings-shuo-li-featured-in-an-extensive-look-into-features-artificial-intelligence-can-detect/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2024-04-23">Apr 23, 2024</time></p>
+        <h3>Inside Shuo Li’s lab on World Laboratory Day</h3>
+        <a href="https://thedaily.case.edu/photos-celebrate-world-laboratory-day-with-a-look-into-some-cwru-labs/">Read coverage →</a>
+      </article>
+      <article class="recent-updates__slide">
+        <p class="recent-updates__source">The Daily · CWRU · <time datetime="2024-01-29">Jan 29, 2024</time></p>
+        <h3>Shuo Li discusses the future of medical imaging</h3>
+        <a href="https://thedaily.case.edu/engineerings-shuo-li-shares-hope-for-medical-imaging-technology/">Read coverage →</a>
+      </article>
+    </div>
+    <div class="recent-updates__controls" hidden>
+      <button type="button" data-playback aria-controls="recent-updates-slides">Pause</button>
+      <button type="button" data-step="-1" aria-label="Previous news item" aria-controls="recent-updates-slides">←</button>
+      <button type="button" data-step="1" aria-label="Next news item" aria-controls="recent-updates-slides">→</button>
+      <span class="recent-updates__position" role="status" aria-live="off"></span>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const section = document.getElementById('recent-updates');
+      const slides = [...section.querySelectorAll('article')];
+      if (slides.length < 2) return;
+
+      const controls = section.querySelector('.recent-updates__controls');
+      const playback = controls.querySelector('[data-playback]');
+      const position = controls.querySelector('[role="status"]');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let timer;
+      let playing = !motion.matches;
+
+      function showSlide(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.hidden = i !== index;
+          slide.inert = slide.hidden;
+        });
+        position.textContent = (index + 1) + ' / ' + slides.length;
+      }
+
+      function updatePlayback() {
+        clearInterval(timer);
+        playback.textContent = playing ? 'Pause' : 'Play';
+        position.setAttribute('aria-live', playing ? 'off' : 'polite');
+        if (playing && !document.hidden && !section.matches(':hover')) {
+          timer = setInterval(() => showSlide(index + 1), 5000);
+        }
+      }
+
+      playback.addEventListener('click', () => {
+        playing = !playing;
+        updatePlayback();
+      });
+      controls.querySelectorAll('[data-step]').forEach(button => {
+        button.addEventListener('click', () => {
+          playing = false;
+          updatePlayback();
+          showSlide(index + Number(button.dataset.step));
+        });
+      });
+      section.addEventListener('focusin', event => {
+        if (event.target === playback && !playback.matches(':focus-visible')) return;
+        playing = false;
+        updatePlayback();
+      });
+      section.addEventListener('mouseenter', updatePlayback);
+      section.addEventListener('mouseleave', updatePlayback);
+      document.addEventListener('visibilitychange', updatePlayback);
+      motion.addEventListener('change', event => {
+        if (event.matches) playing = false;
+        updatePlayback();
+      });
+
+      section.dataset.ready = '';
+      showSlide(0);
+      controls.hidden = false;
+      updatePlayback();
+    })();
+  </script>
+
   <section id="research">
   <h2>Selected Research Highlights</h2>
   <div class="cards">
