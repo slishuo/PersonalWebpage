@@ -159,7 +159,7 @@
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let index = 0;
       let timer;
-      let playing = !motion.matches;
+      let playing = true;
 
       function showSlide(next) {
         index = (next + slides.length) % slides.length;
